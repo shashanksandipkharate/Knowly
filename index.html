@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Knowly — Explore the World</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#dbeafe;--ink:#172033;--muted:#64748b;--paper:#f7f9ff;--white:#fff;--green:#16a34a;--orange:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:18px 5vw 54px}
+nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;font-size:1.45rem;letter-spacing:-.5px}.brand span{color:#fbbf24}
+nav a{color:#eaf2ff;text-decoration:none;font-size:.92rem;margin-left:18px}
+.hero{max-width:1100px;margin:42px auto 0;display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:center}
+.eyebrow{font-size:.78rem;letter-spacing:1.7px;text-transform:uppercase;color:#bfdbfe;font-weight:800}
+h1{font-size:clamp(2.25rem,6vw,4rem);line-height:1.05;margin:12px 0}.hero p{color:#dbeafe;max-width:570px;font-size:1.05rem;line-height:1.6}
+.hero-art{background:#ffffff18;border:1px solid #ffffff30;border-radius:28px;padding:25px;text-align:center;font-size:5rem;box-shadow:0 18px 50px #0b1b4b55}
+.hero-art small{display:block;font-size:.95rem;color:#dbeafe;font-weight:700}
+main{max-width:1100px;margin:-25px auto 0;padding:0 18px 60px}
+.searchbar{background:white;border-radius:16px;padding:12px;box-shadow:0 10px 30px #1e3a8a15;display:flex;gap:10px}
+.searchbar input{border:0;outline:0;flex:1;min-width:0;font:inherit;padding:8px}
+button{border:0;border-radius:12px;padding:11px 17px;font:inherit;font-weight:750;cursor:pointer;transition:.15s}
+button:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.secondary{background:#eaf1ff;color:#1d4ed8}.small{padding:8px 12px;font-size:.88rem}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:34px 0 15px}.section-head h2{margin:0;font-size:1.45rem}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{background:white;border:1px solid #e5eaf5;border-radius:18px;padding:18px;text-align:left;box-shadow:0 5px 18px #1e3a8a08}.category.active{border:2px solid var(--blue);background:#eff6ff;padding:17px}
+.category .emoji{font-size:1.8rem}.category strong{display:block;margin:8px 0 3px}.category small{color:var(--muted)}
+.panel{background:white;border:1px solid #e5eaf5;border-radius:20px;padding:22px;box-shadow:0 8px 24px #1e3a8a09}
+.fact{display:flex;gap:16px;align-items:center}.fact .bulb{font-size:2.5rem;background:#fff7df;border-radius:16px;padding:12px}.fact h3{margin:0 0 5px}.fact p{margin:0;color:var(--muted);line-height:1.5}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.9rem}
+.progress{height:8px;background:#e8eef9;border-radius:20px;overflow:hidden;margin:14px 0 22px}.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);width:0;transition:width .25s}
+#question{font-size:1.25rem;line-height:1.4;margin:12px 0 18px}.answers{display:grid;gap:10px}.answer{background:#f8faff;border:1px solid #dce5f4;text-align:left;color:var(--ink);padding:13px 15px}.answer:hover{border-color:#7aa7f8;background:#eff6ff}.answer.correct{background:#dcfce7;border-color:#22c55e}.answer.wrong{background:#fee2e2;border-color:#ef4444}.answer:disabled{cursor:default}
+.feedback{min-height:28px;margin:13px 0;color:var(--muted);font-weight:650}.quiz-actions{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.result{text-align:center;padding:15px}.result .trophy{font-size:3.5rem}.result h3{font-size:1.6rem;margin:8px}.result p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:24px 16px;border-top:1px solid #e5eaf5;font-size:.88rem}
+.hidden{display:none!important}
+@media(max-width:700px){header{padding:16px 18px 48px}nav a{margin-left:10px;font-size:.82rem}.hero{grid-template-columns:1fr;margin-top:32px}.hero-art{display:none}.categories{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.panel{padding:17px}.quiz-actions button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">Know<span>ly</span> ✦</div><div><a href="#topics">Topics</a><a href="#quiz">Play quiz</a></div></nav>
+<section class="hero">
+<div><div class="eyebrow">Curiosity starts here</div><h1>Explore more.<br>Know more.</h1><p>Discover fascinating facts, explore general knowledge topics and challenge yourself with quick quizzes. Learning can be an adventure!</p><a href="#quiz"><button class="primary">Start a quiz →</button></a></div>
+<div class="hero-art">🌍<small>One world. A million things to learn.</small></div>
+</section>
+</header>
+<main>
+<div class="searchbar"><input id="search" type="search" placeholder="Search a topic or question..." aria-label="Search topics"><button class="primary" id="searchBtn">Search</button></div>
+<section id="topics">
+<div class="section-head"><div><h2>Explore topics</h2><p>Choose a subject to focus your quiz.</p></div></div>
+<div class="categories" id="categories">
+<button class="category active" data-cat="All"><span class="emoji">✨</span><strong>All topics</strong><small>Mixed knowledge</small></button>
+<button class="category" data-cat="Science"><span class="emoji">🔬</span><strong>Science</strong><small>Discover how things work</small></button>
+<button class="category" data-cat="Geography"><span class="emoji">🌏</span><strong>Geography</strong><small>Places and our planet</small></button>
+<button class="category" data-cat="History"><span class="emoji">🏛️</span><strong>History</strong><small>People and the past</small></button>
+<button class="category" data-cat="Nature"><span class="emoji">🌿</span><strong>Nature</strong><small>Animals and environment</small></button>
+<button class="category" data-cat="Space"><span class="emoji">🚀</span><strong>Space</strong><small>Beyond our world</small></button>
+<button class="category" data-cat="India"><span class="emoji">🇮🇳</span><strong>India</strong><small>Know your country</small></button>
+<button class="category" data-cat="Technology"><span class="emoji">💡</span><strong>Technology</strong><small>Ideas and inventions</small></button>
+</div>
+</section>
+<section style="margin-top:25px" class="panel fact">
+<div class="bulb">💡</div><div><h3>Did you know?</h3><p id="dailyFact">Octopuses have three hearts. Two help move blood to the gills, while one pumps it to the rest of the body.</p></div>
+</section>
+<section id="quiz">
+<div class="section-head"><div><h2>Knowledge challenge</h2><p>Answer each question and see how much you know.</p></div><span id="scoreBadge" class="secondary small" style="border-radius:30px;padding:8px 13px">⭐ Score: 0</span></div>
+<div class="panel" id="quizPanel">
+<div id="quizGame">
+<div class="quiz-top"><span id="questionCount">Question 1 of 10</span><span id="categoryLabel">Mixed topics</span></div>
+<div class="progress"><div id="progressBar"></div></div>
+<h3 id="question">Loading question…</h3>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="quiz-actions"><button class="secondary" id="restart">Restart</button><button class="primary" id="next" disabled>Next question →</button></div>
+</div>
+<div id="result" class="result hidden"><div class="trophy">🏆</div><h3>Challenge complete!</h3><p id="resultText"></p><button class="primary" id="playAgain">Play again</button></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Knowly · Stay curious, keep learning. <br>Made for learners of every age.</footer>
+<script>
+const questions=[
+{c:"Science",q:"Which gas do plants absorb from the atmosphere during photosynthesis?",a:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],correct:1,why:"Plants use carbon dioxide, water and light to make food."},
+{c:"Geography",q:"Which is the largest ocean on Earth?",a:["Atlantic Ocean","Indian Ocean","Pacific Ocean","Arctic Ocean"],correct:2,why:"The Pacific Ocean is the largest and deepest ocean."},
+{c:"History",q:"The ancient pyramids of Giza are located in which country?",a:["Mexico","Egypt","Greece","India"],correct:1,why:"The famous Giza pyramid complex is near Cairo, Egypt."},
+{c:"Nature",q:"What is the largest animal known to have lived on Earth?",a:["African elephant","Blue whale","Giraffe","Great white shark"],correct:1,why:"The blue whale is the largest known animal."},
+{c:"Space",q:"Which planet is known as the Red Planet?",a:["Venus","Jupiter","Mars","Mercury"],correct:2,why:"Iron-rich dust gives Mars its reddish appearance."},
+{c:"India",q:"What is the capital of India?",a:["Mumbai","New Delhi","Kolkata","Chennai"],correct:1,why:"New Delhi is the capital of India."},
+{c:"Technology",q:"What does CPU commonly stand for?",a:["Central Processing Unit","Computer Power Utility","Core Program User","Central Print Unit"],correct:0,why:"The CPU carries out instructions in a computer."},
+{c:"Science",q:"At sea level, water normally boils at what temperature?",a:["50°C","75°C","100°C","120°C"],correct:2,why:"At standard atmospheric pressure, water boils at 100°C."},
+{c:"Geography",q:"Which imaginary line divides Earth into the Northern and Southern Hemispheres?",a:["Prime Meridian","Equator","Tropic of Cancer","International Date Line"],correct:1,why:"The Equator is at 0° latitude."},
+{c:"History",q:"Who was the first person to walk on the Moon?",a:["Yuri Gagarin","Buzz Aldrin","Neil Armstrong","Michael Collins"],correct:2,why:"Neil Armstrong stepped onto the Moon during Apollo 11 in 1969."},
+{c:"Nature",q:"What is the process by which caterpillars become butterflies called?",a:["Migration","Metamorphosis","Pollination","Hibernation"],correct:1,why:"Metamorphosis is a major change in an animal's life cycle."},
+{c:"India",q:"Which Indian monument is often called a symbol of love?",a:["Qutub Minar","India Gate","Taj Mahal","Gateway of India"],correct:2,why:"The Taj Mahal in Agra was commissioned by Mughal emperor Shah Jahan."},
+{c:"Space",q:"What is the name of our galaxy?",a:["Andromeda","Milky Way","Whirlpool","Sombrero"],correct:1,why:"Our Solar System is part of the Milky Way galaxy."},
+{c:"Technology",q:"Which invention is used to turn sunlight directly into electricity?",a:["Steam engine","Solar cell","Compass","Telescope"],correct:1,why:"Solar cells convert light energy into electrical energy."},
+{c:"Science",q:"Which part of the human body helps pump blood around the body?",a:["Lungs","Brain","Heart","Stomach"],correct:2,why:"The heart is a muscular organ that pumps blood."}
+];
+const facts=["Octopuses have three hearts. Two help move blood to the gills, while one pumps it to the rest of the body.","A day on Venus is longer than its year.","Honeybees communicate the direction of food through a movement called the waggle dance.","The Pacific Ocean is larger than all of Earth's land area combined.","Some bamboo species can grow very quickly under the right conditions."];
+let category="All", pool=[], order=[], index=0, score=0, locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function start(){
+ pool=questions.filter(x=>category==="All"||x.c===category);
+ order=shuffle(pool).slice(0,Math.min(10,pool.length));index=0;score=0;locked=false;
+ $("scoreBadge").textContent="⭐ Score: 0";$("quizGame").classList.remove("hidden");$("result").classList.add("hidden");render();
+}
+function render(){
+ const item=order[index];locked=false;
+ $("questionCount").textContent=`Question ${index+1} of ${order.length}`;
+ $("categoryLabel").textContent=item.c;$("progressBar").style.width=`${index/order.length*100}%`;
+ $("question").textContent=item.q;$("feedback").textContent="";$("next").disabled=true;
+ $("answers").innerHTML="";
+ item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>choose(i);$("answers").appendChild(b)});
+}
+function choose(i){
+ if(locked)return;locked=true;const item=order[index];const buttons=[...$("answers").children];
+ buttons.forEach((b,n)=>{b.disabled=true;if(n===item.correct)b.classList.add("correct");if(n===i&&i!==item.correct)b.classList.add("wrong")});
+ if(i===item.correct){score++;$("feedback").textContent="Correct! "+item.why}else{$("feedback").textContent="Not quite. "+item.why}
+ $("scoreBadge").textContent="⭐ Score: "+score;$("next").disabled=false;
+}
+function next(){if(!locked)return;index++;if(index<order.length)render();else finish()}
+function finish(){$("quizGame").classList.add("hidden");$("result").classList.remove("hidden");$("progressBar").style.width="100%";$("resultText").textContent=`You scored ${score} out of ${order.length}. ${score===order.length?"Perfect score — amazing work!":score>=7?"Great job! Keep exploring and learning.":"Good effort! Every quiz is a chance to learn something new."}`}
+$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));start();$("quiz").scrollIntoView({behavior:"smooth"})});
+$("next").onclick=next;$("restart").onclick=start;$("playAgain").onclick=start;
+$("dailyFact").textContent=facts[new Date().getDate()%facts.length];
+function search(){const term=$("search").value.trim().toLowerCase();if(!term)return;const found=questions.find(x=>x.q.toLowerCase().includes(term)||x.c.toLowerCase().includes(term)||x.a.some(a=>a.toLowerCase().includes(term)));if(found){category=found.c;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));start();$("quiz").scrollIntoView({behavior:"smooth"})}else{alert("No matching quiz topic found. Try Science, Space, India or another topic name.")}}
+$("searchBtn").onclick=search;$("search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+start();
+</script>
+</body>
+</html>
